@@ -3,10 +3,10 @@
   "name": "Tharin Kruy Portfolio",
   "icons": [
     {
-      "src": "profile.png",
+      "src": "profile-rounded.png",
       "type": "image/png",
       "sizes": "512x512",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ],
   "start_url": ".",

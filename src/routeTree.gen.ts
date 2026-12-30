@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as TechRouteImport } from './routes/tech'
+import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as EducationRouteImport } from './routes/education'
 import { Route as IndexRouteImport } from './routes/index'
 
@@ -22,6 +24,16 @@ const WorkRoute = WorkRouteImport.update({
 const TechRoute = TechRouteImport.update({
   id: '/tech',
   path: '/tech',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExperienceRoute = ExperienceRouteImport.update({
+  id: '/experience',
+  path: '/experience',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EducationRoute = EducationRouteImport.update({
@@ -38,12 +50,16 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/education': typeof EducationRoute
+  '/experience': typeof ExperienceRoute
+  '/projects': typeof ProjectsRoute
   '/tech': typeof TechRoute
   '/work': typeof WorkRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/education': typeof EducationRoute
+  '/experience': typeof ExperienceRoute
+  '/projects': typeof ProjectsRoute
   '/tech': typeof TechRoute
   '/work': typeof WorkRoute
 }
@@ -51,20 +67,37 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/education': typeof EducationRoute
+  '/experience': typeof ExperienceRoute
+  '/projects': typeof ProjectsRoute
   '/tech': typeof TechRoute
   '/work': typeof WorkRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/education' | '/tech' | '/work'
+  fullPaths:
+    | '/'
+    | '/education'
+    | '/experience'
+    | '/projects'
+    | '/tech'
+    | '/work'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/education' | '/tech' | '/work'
-  id: '__root__' | '/' | '/education' | '/tech' | '/work'
+  to: '/' | '/education' | '/experience' | '/projects' | '/tech' | '/work'
+  id:
+    | '__root__'
+    | '/'
+    | '/education'
+    | '/experience'
+    | '/projects'
+    | '/tech'
+    | '/work'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   EducationRoute: typeof EducationRoute
+  ExperienceRoute: typeof ExperienceRoute
+  ProjectsRoute: typeof ProjectsRoute
   TechRoute: typeof TechRoute
   WorkRoute: typeof WorkRoute
 }
@@ -83,6 +116,20 @@ declare module '@tanstack/react-router' {
       path: '/tech'
       fullPath: '/tech'
       preLoaderRoute: typeof TechRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/experience': {
+      id: '/experience'
+      path: '/experience'
+      fullPath: '/experience'
+      preLoaderRoute: typeof ExperienceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/education': {
@@ -105,6 +152,8 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   EducationRoute: EducationRoute,
+  ExperienceRoute: ExperienceRoute,
+  ProjectsRoute: ProjectsRoute,
   TechRoute: TechRoute,
   WorkRoute: WorkRoute,
 }

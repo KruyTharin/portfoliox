@@ -1,5 +1,7 @@
 import { Github, Linkedin, Mail, Send } from "lucide-react";
 
+export const email = "kruytharin17@gmail.com";
+
 export const SOCIAL_LINKS = [
   {
     Icon: Github,
@@ -22,7 +24,7 @@ export const SOCIAL_LINKS = [
   {
     Icon: Mail,
     label: "Email",
-    href: "mailto:kruytharin17@gmail.com",
+    href: `mailto:${email}`,
     external: false,
   },
 ] as const;

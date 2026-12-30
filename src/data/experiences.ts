@@ -15,10 +15,12 @@ export const EXPERIENCES: Experience[] = [
     period: "Aug 2025 — Present",
     website: "https://www.wingbank.com.kh/en",
     description:
-      "Researching and deploying AI-driven systems and facial recognition services in production.",
+      "Researching, integrating, and deploying AI-powered backend services for facial recognition, identity verification, and conversational AI systems.",
     achievements: [
-      "Engineered a core service provider for facial verification and recognition using high-dimensional vector embeddings.",
-      "Architected and deployed production-ready identity verification solutions powered by AI.",
+      "Developed backend APIs for AI-powered facial recognition and identity verification.",
+      "Integrated facial recognition models with Qdrant for high-dimensional vector storage and similarity search.",
+      "Migrated chatbot data from Firebase Firestore to PostgreSQL, transitioning from NoSQL to relational storage.",
+      "Implemented chatbot memory migration by converting historical chat sessions from PostgreSQL into vector embeddings and storing them in Qdrant.",
     ],
     tags: ["Nest.js", "Vault", "Qdrant", "PostgreSQL"],
   },
@@ -28,11 +30,11 @@ export const EXPERIENCES: Experience[] = [
     period: "Aug 2024 — Aug 2025",
     website: "https://www.chipmongbank.com/en",
     description:
-      "Developed banking mini-apps and internal management portals that integrate with core banking and loan systems.",
+      "Developed banking mini-apps and internal management portals, integrating with core banking and loan management systems.",
     achievements: [
-      "Built a CRM mini-app for loans that supports full eKYC and works offline on multiple devices.",
-      "Developed a portal to manage settings for mobile banking and internet banking platforms.",
-      "Created several mini-apps to expand digital services within the bank's ecosystem.",
+      "Developed a CRM mini-app for loan operations with end-to-end eKYC integration and offline functionality across multiple devices.",
+      "Developed an internal management portal for managing configurations across mobile and internet banking platforms.",
+      "Developed core JavaScript Bridge (JSBridge) libraries to enable communication between web mini-apps and native mobile applications, integrating them with various banking services.",
     ],
     tags: ["Java Spring", "Nest.Js", "Vue.js", "PostgreSQL", "Tailwind CSS"],
   },

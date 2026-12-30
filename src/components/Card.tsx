@@ -10,16 +10,16 @@ export function Card({
   children,
   className,
   hover = true,
-  padding = "p-8",
+  padding = "",
   ...props
 }: CardProps) {
   return (
     <div
       className={cn(
-        "border border-border bg-background transition-all duration-700",
+        "relative",
         padding,
         hover &&
-          "group hover:border-foreground/20 hover:shadow-lg hover:shadow-black/2",
+          "group",
         className,
       )}
       {...props}

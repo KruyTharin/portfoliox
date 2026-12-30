@@ -14,11 +14,11 @@ export function Badge({
   return (
     <span
       className={cn(
-        "px-4 py-1.5 w-fit text-xs font-mono uppercase tracking-widest transition-all",
+        "w-fit text-sm",
         variant === "default" &&
           "bg-secondary text-foreground/70 hover:text-foreground",
         variant === "outline" &&
-          "bg-transparent border border-border text-foreground/60 hover:border-foreground/40 hover:text-foreground",
+          "text-foreground/65",
         className,
       )}
       {...props}
