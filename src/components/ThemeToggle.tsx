@@ -110,7 +110,6 @@ export function ThemeToggle() {
       className="theme-owl"
       aria-label="Dark mode"
       aria-pressed={isDark}
-      title={isDark ? "Switch to light theme" : "Switch to dark theme"}
       onPointerEnter={(event) => {
         if (event.pointerType === "mouse") animateOwl("stretch");
       }}
@@ -122,6 +121,9 @@ export function ThemeToggle() {
         animateOwl("fly");
       }}
     >
+      <span className="owl-hint" aria-hidden="true">
+        Switch to {isDark ? "light" : "dark"} mode
+      </span>
       <canvas ref={canvas} width={300} height={240} aria-hidden="true" />
     </button>
   );
